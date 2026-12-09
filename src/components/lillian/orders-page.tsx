@@ -28,10 +28,11 @@ export function OrdersPage({ query }: { query: string }) {
   const page = pagination.query === query && pagination.status === status && pagination.size === pageSize ? Math.min(pagination.page, pageCount - 1) : 0
   const start = page * pageSize
   const visible = sorted.slice(start, start + pageSize)
-  const metrics = [
+  // Mobile shows at most three tiles; `secondary` tiles appear on larger screens only.
+  const metrics: { label: string; value: string; secondary?: boolean }[] = [
     { label: 'Order count', value: totals.count.toLocaleString() },
     { label: 'Orders value', value: orderCurrency(totals.value) },
-    { label: 'Refunds', value: orderCurrency(totals.refunds) },
+    { label: 'Refunds', value: orderCurrency(totals.refunds), secondary: true },
     { label: 'Profit', value: orderCurrency(totals.profit) },
   ]
   function changeSort(key: OrderSort) {
@@ -42,7 +43,7 @@ export function OrdersPage({ query }: { query: string }) {
 
   return <main className="workspace-page orders-page" aria-label="Orders">
     <div className="orders-metrics">
-      {metrics.map(metric => <Card className="glass orders-metric" key={metric.label}>
+      {metrics.map(metric => <Card className={`glass orders-metric${metric.secondary ? ' metric-secondary' : ''}`} key={metric.label}>
         <div className="card-heading"><h2>{metric.label}</h2></div>
         <strong>{metric.value}</strong>
       </Card>)}
@@ -71,6 +72,5 @@ export function OrdersPage({ query }: { query: string }) {
       </footer>
     </Card>
     </div>
-    <p className="orders-demo-note">Demo orders · Profit = order value − refunds − recorded costs.</p>
   </main>
 }

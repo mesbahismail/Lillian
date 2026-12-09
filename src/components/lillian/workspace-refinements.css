@@ -301,3 +301,183 @@
 @container (max-width:520px){
   .lillian-dashboard .calendar-bookmark .rdp-months{grid-template-columns:minmax(0,1fr);gap:24px;max-width:320px;margin-inline:auto}
 }
+
+/* Mobile: one flush top block (navbar + date bar split by a divider) and a scrolling home. */
+@media(max-width:760px){
+  .lillian-dashboard{
+    --mobile-gutter:12px;
+    --mobile-date-height:44px;
+    --mobile-calendar-top:calc(var(--navigation-row-size) + 1px);
+    --mobile-content-top:calc(var(--mobile-calendar-top) + var(--mobile-date-height) + var(--mobile-gutter));
+  }
+  .lillian-dashboard[data-theme] .top-toolbar{
+    border-width:0 0 1px;border-style:solid;border-color:var(--dashboard-divider);
+    border-radius:0;box-shadow:none;transition:z-index 0s linear 300ms;
+  }
+  /* Expanded profile / activity panels sit above the attached date bar. */
+  .lillian-dashboard[data-theme] .top-toolbar:is(.profile-open,.notifications-open){z-index:36;transition-delay:0s}
+  .lillian-dashboard .calendar-bookmark{
+    top:var(--mobile-calendar-top);left:0;right:0;--calendar-header-height:var(--mobile-date-height);
+  }
+  .lillian-dashboard .calendar-bookmark .date-selector{height:var(--mobile-date-height);padding:0 calc(var(--mobile-gutter) + 6px)}
+  /* The navbar's divider replaces the date bar's top stroke. */
+  .lillian-dashboard .calendar-connected-outline{mask-image:linear-gradient(to bottom,transparent 2px,#000 0)}
+  .lillian-dashboard[data-theme] .support-tab{display:none}
+
+  /* Search collapses to an icon beside the other toolbar tools. */
+  .lillian-dashboard .toolbar-main-row{grid-template-columns:minmax(0,1fr) auto auto;column-gap:4px;padding-inline:var(--mobile-gutter)}
+  .lillian-dashboard .toolbar-main-row .nav-brand{margin-right:4px}
+  .lillian-dashboard[data-theme] .search-launch{
+    width:28px;height:28px;min-width:28px;padding:0;gap:0;justify-content:center;
+    border:0;border-radius:11.2px;background:transparent;color:rgb(140 146 144);
+  }
+  .lillian-dashboard[data-theme=dark] .search-launch{color:#b8b8b8}
+  .lillian-dashboard .search-launch>span{display:none}
+  /* Open search fills the navbar row between the gutters. */
+  .lillian-dashboard[data-theme] .navbar-search-mode{
+    inset:50% var(--mobile-gutter) auto var(--mobile-gutter);transform:translateY(-50%);
+    width:auto;height:40px;max-height:none;padding:3px 4px 3px 14px;gap:8px;
+  }
+  .lillian-dashboard[data-theme] .navbar-search-mode>button{width:32px;height:32px;min-width:32px;min-height:32px}
+  /* Expanded profile / activity panels float over content with a rounded, shadowed edge. */
+  .lillian-dashboard[data-theme] .top-toolbar:is(.profile-open,.notifications-open){border-radius:0 0 20px 20px;box-shadow:0 14px 28px -10px rgb(46 69 55 / 22%)}
+
+  /* Home scrolls instead of squeezing widgets into the viewport. */
+  /* Scrolls between the date bar and the dock, fading at both edges so nothing shows through the glass. */
+  .lillian-dashboard .dashboard-columns{
+    top:calc(var(--mobile-calendar-top) + var(--mobile-date-height));bottom:calc(var(--mobile-nav-clearance) - var(--mobile-gutter));left:0;right:0;
+    padding:var(--mobile-gutter);
+    gap:var(--mobile-gutter);overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none;
+    mask-image:linear-gradient(to bottom,transparent,#000 var(--mobile-gutter),#000 calc(100% - var(--mobile-gutter)),transparent);
+  }
+  .lillian-dashboard .dashboard-columns::-webkit-scrollbar{display:none}
+}
+
+/* Mobile sizing scale: 12px outer gutter, 16px card inset, 15px titles, 10–12px body text. */
+@media(max-width:760px){
+  .lillian-dashboard{
+    --navigation-row-size:56px;
+    --mobile-card-inset:16px;
+    --widget-header-inset:var(--mobile-card-inset);
+    --widget-header-top:14px;
+    --widget-action-size:28px;
+    --widget-action-icon:16px;
+    --widget-title-size:15px;
+  }
+  /* Navbar */
+  .lillian-dashboard[data-theme] .nav-page-name{max-width:none;font-size:16px}
+  .lillian-dashboard[data-theme] .date-trigger-copy{font-size:14px;gap:6px}
+  .lillian-dashboard .calendar-bookmark .date-selector{padding:0 16px}
+  .lillian-dashboard .top-toolbar .lily-logo{width:32px;height:32px}
+  .lillian-dashboard[data-theme] .top-toolbar :is(.toolbar-tools button,.search-launch){width:32px;min-width:32px;height:32px;border-radius:10px}
+  .lillian-dashboard[data-theme] .top-toolbar .toolbar-tools svg,.lillian-dashboard[data-theme] .search-launch svg{width:18px;height:18px}
+  .lillian-dashboard .top-toolbar .toolbar-tools{gap:4px}
+  .lillian-dashboard .top-toolbar .toolbar-divider{height:18px;margin-inline:2px}
+  .lillian-dashboard .top-toolbar .profile-trigger{width:32px;height:32px;margin-left:4px}
+  .lillian-dashboard .top-toolbar .unread-dot{top:6px;right:7px}
+
+  /* Home grid: fixed, comfortable widget heights. */
+  .lillian-dashboard .dashboard-columns{grid-template-rows:290px 230px 270px 320px}
+  .lillian-dashboard[data-theme] .dashboard-columns [data-slot=card].glass{border-radius:20px}
+  .lillian-dashboard[data-theme] .dashboard-columns .round-button{width:var(--widget-action-size);height:var(--widget-action-size)}
+
+  /* Today's summary */
+  .lillian-dashboard .today-summary{--summary-label-font:12px;--summary-value-font:32px;--summary-description-font:11px;--summary-text-gap:4px}
+  .lillian-dashboard[data-theme] .today-summary .summary-carousel{margin-top:6px}
+  .lillian-dashboard[data-theme] .today-summary .summary-description svg{width:12px;height:12px}
+  .lillian-dashboard[data-theme] .today-summary .summary-arrow{width:28px;height:28px}
+  .lillian-dashboard[data-theme] .today-summary .summary-arrow svg{width:16px;height:16px}
+  .lillian-dashboard[data-theme] .today-summary .summary-arrow-left{left:var(--mobile-card-inset)}
+  .lillian-dashboard[data-theme] .today-summary .summary-arrow-right{right:var(--mobile-card-inset)}
+  .lillian-dashboard[data-theme] .today-summary .summary-dots{margin:4px 0 0}
+  .lillian-dashboard[data-theme] .today-summary>.summary-sparkline{flex:1;height:auto;max-height:none;min-height:0;margin:8px var(--mobile-card-inset) var(--mobile-card-inset)}
+
+  /* My Funnel */
+  .lillian-dashboard[data-theme] .conversion-badge{font-size:10px;padding:3px 8px}
+  .lillian-dashboard[data-theme] .minimal-funnel{margin:12px var(--mobile-card-inset) var(--mobile-card-inset);padding:0}
+  .lillian-dashboard[data-theme] .minimal-funnel .funnel-process{column-gap:8px;row-gap:8px}
+  .lillian-dashboard[data-theme] .minimal-funnel .step-track{width:8px}
+  .lillian-dashboard[data-theme] .step-summary{gap:1px}
+  .lillian-dashboard[data-theme] .step-summary strong{font-size:14px;letter-spacing:-.02em}
+  .lillian-dashboard[data-theme] .step-summary>span{font-size:11px}
+  .lillian-dashboard[data-theme] .step-summary small{font-size:10px}
+
+  /* Latest orders */
+  .lillian-dashboard[data-theme] .latest-orders .order-table{margin:12px 8px 8px;padding:0 12px;border-radius:14px}
+  .lillian-dashboard[data-theme] .order-table .order-row{font-size:12px;gap:8px}
+
+  /* Top sources */
+  .lillian-dashboard[data-theme] .sources-card .sources-chart{margin:12px var(--mobile-card-inset) 0}
+  .lillian-dashboard[data-theme] .sources-card .source-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;width:auto;max-width:none;margin:12px 0 var(--mobile-card-inset);padding:0 var(--mobile-card-inset)}
+  .lillian-dashboard[data-theme] .source-chip{height:26px;padding:0 10px;gap:6px;font-size:11px}
+  .lillian-dashboard[data-theme] .source-chip>i{width:6px;height:6px}
+}
+
+/* Mobile Analytics: KPI row on top, chart widgets stacked full-width, page scrolls like home. */
+@media(max-width:760px){
+  .lillian-dashboard .workspace-page.analytics-page{
+    top:calc(var(--mobile-calendar-top) + var(--mobile-date-height));bottom:calc(var(--mobile-nav-clearance) - var(--mobile-gutter));left:0;right:0;
+    padding:var(--mobile-gutter);gap:var(--mobile-gutter);
+    overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none;
+    mask-image:linear-gradient(to bottom,transparent,#000 var(--mobile-gutter),#000 calc(100% - var(--mobile-gutter)),transparent);
+  }
+  .lillian-dashboard .analytics-page::-webkit-scrollbar{display:none}
+  /* No arrow: the details button stretches invisibly over the whole tile. */
+  .lillian-dashboard[data-theme] [data-slot=card].glass.analytics-metric button{
+    position:absolute;inset:0;width:auto;height:auto;min-width:0;min-height:0;margin:0;
+    border:0;border-radius:inherit;background:transparent;box-shadow:none;transform:none;
+  }
+  .lillian-dashboard[data-theme] [data-slot=card].glass.analytics-metric button svg{display:none}
+
+  .lillian-dashboard .analytics-charts-grid{flex:none;grid-template-columns:minmax(0,1fr);grid-template-rows:240px 240px 260px;gap:var(--mobile-gutter)}
+  .lillian-dashboard .analytics-charts-grid>.analytics-chart{grid-column:1;grid-row:auto}
+  .lillian-dashboard[data-theme] [data-slot=card].glass.analytics-chart{border-radius:20px}
+
+  /* Visits by device: pie beside its legend. */
+  .lillian-dashboard[data-theme] [data-slot=card].glass.analytics-pie-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+  .lillian-dashboard .analytics-pie-card>.card-heading{grid-column:1 / -1}
+  .lillian-dashboard .analytics-pie-card .analytics-pie-plot{padding:12px 0 var(--mobile-card-inset) var(--mobile-card-inset)}
+  .lillian-dashboard .analytics-pie-card .analytics-pie-legend{align-self:center;gap:6px;margin:0 var(--mobile-card-inset) 0 12px}
+  .lillian-dashboard[data-theme] .analytics-pie-legend button{height:32px;min-height:32px;padding:0 12px;gap:8px;font-size:12px}
+  .lillian-dashboard .analytics-pie-legend i{width:7px;height:7px;min-width:7px;min-height:7px}
+
+  /* Visits over time */
+  .lillian-dashboard .analytics-time-body{padding:12px var(--mobile-card-inset) var(--mobile-card-inset);gap:8px}
+  .lillian-dashboard .analytics-time-labels{font-size:10px}
+
+  /* Funnel retention */
+  .lillian-dashboard .analytics-bars{padding:12px var(--mobile-card-inset) var(--mobile-card-inset);gap:8px}
+  .lillian-dashboard .analytics-bar-row{grid-template-columns:76px minmax(0,1fr) 40px;gap:10px}
+  .lillian-dashboard .analytics-bar-row>span{font-size:11px}
+  .lillian-dashboard .analytics-bar-row>strong{font-size:12px}
+  .lillian-dashboard .analytics-horizontal-track{height:6px}
+}
+
+/* Mobile workspace text follows the same 10–13px scale as the home widgets. */
+@media(max-width:760px){
+  .lillian-dashboard .page-table{font-size:12px}
+  .lillian-dashboard .page-table th{font-size:10px}
+  .lillian-dashboard .page-table :is(td,th){padding:12px 8px}
+  .lillian-dashboard .page-status{font-size:10px}
+  .lillian-dashboard .inbox-thread strong{font-size:11px}
+  .lillian-dashboard .inbox-thread small{font-size:10px}
+  .lillian-dashboard .conversation-heading h2{font-size:13px}
+  .lillian-dashboard .conversation-heading p{font-size:11px}
+  .lillian-dashboard .conversation-bubble p{font-size:12px}
+}
+
+/* Mobile number tiles (Orders, Analytics): one row of three with compact type. */
+@media(max-width:760px){
+  .lillian-dashboard :is(.orders-metrics,.analytics-metrics){grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--mobile-gutter)}
+  .lillian-dashboard :is(.orders-metrics,.analytics-metrics)>.metric-secondary{display:none}
+  .lillian-dashboard[data-theme] [data-slot=card].glass:is(.orders-metric,.analytics-metric){min-width:0;padding:14px 12px;gap:4px;border-radius:20px}
+  .lillian-dashboard[data-theme] .orders-metric>.card-heading{height:auto;min-height:0;padding:0}
+  .lillian-dashboard[data-theme] :is(.orders-metric>.card-heading h2,.analytics-metric>span){
+    margin:0;font-size:11px;font-weight:500;line-height:1.3;letter-spacing:0;color:#8a9c8e;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .lillian-dashboard[data-theme] :is(.orders-metric,.analytics-metric)>strong{
+    margin:0;font-size:18px;line-height:1.25;letter-spacing:-.03em;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+}

@@ -40,7 +40,6 @@
 .orders-pagination{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums}
 .orders-pagination button{border-radius:50%;color:#90a194;width:28px;height:28px}
 .orders-pagination button svg{width:15px;height:15px}
-.orders-demo-note{margin:-.6cqw 0 0;padding:0 2px;font-size:9px;color:#93a498;flex-shrink:0}
 .lillian-dashboard[data-theme=dark] .orders-metric>strong{color:#e4e4e4}
 .lillian-dashboard[data-theme=dark] .orders-data-table th{background:#3b3b3b}
 .lillian-dashboard[data-theme=dark] :is(.orders-id,.orders-customer,.orders-value){color:#d0d0d0}
@@ -67,6 +66,5 @@
   .orders-table-footer select{font-size:9px;padding:2px 4px}
   .orders-pagination{gap:6px}
   .orders-pagination button{width:24px;height:24px}
-  .orders-demo-note{font-size:7px;line-height:1.4;margin:0}
 }
-@media(max-height:500px) and (min-width:761px){.orders-metric>strong{font-size:22px}.orders-metric>span{font-size:8px}.orders-controls{padding-top:2px;padding-bottom:5px}.orders-controls .page-filter-tabs button{height:24px}.orders-search{height:26px}.orders-table-footer{padding:5px 0}.orders-demo-note{font-size:7px}}
+@media(max-height:500px) and (min-width:761px){.orders-metric>strong{font-size:22px}.orders-metric>span{font-size:8px}.orders-controls{padding-top:2px;padding-bottom:5px}.orders-controls .page-filter-tabs button{height:24px}.orders-search{height:26px}.orders-table-footer{padding:5px 0}}
