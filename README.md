@@ -10,6 +10,8 @@
 > **Enjoying this freebie?** [Support us with a donation on PayPal](https://paypal.me/mesbahlab). Your tip keeps designs free for everyone.
 <!-- /mesbah-lab-credit -->
 
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fmesbahismail%2FLillian)
+
 A free shadcn/ui dashboard block recreating the supplied mint glass design. Built with React, TypeScript, Tailwind CSS 4, shadcn/ui (Base UI), and Lucide. The entire dashboard fits the viewport without page scrolling; narrow screens use a compact single-column layout.
 
 ## Run locally
